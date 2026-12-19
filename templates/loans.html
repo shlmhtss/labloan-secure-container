@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Peminjaman{% endblock %}
+{% block content %}<div class="head"><h1>Peminjaman</h1>{% if session.role == 'admin' %}<a class="btn" href="{{ url_for('loan_new') }}">+ Catat peminjaman</a>{% endif %}</div>
+<div class="panel"><table><tr><th>Peminjam</th><th>Alat</th><th>Qty</th><th>Pinjam</th><th>Jatuh tempo</th><th>Status</th>{% if session.role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+{% for r in rows %}<tr><td>{{ r.borrower }}</td><td>{{ r.item_code }} · {{ r.item_name }}</td><td>{{ r.qty }}</td><td>{{ r.borrowed_at }}</td><td>{{ r.due_date }}</td>
+<td>{% if r.returned_at %}<span class="tag done">Kembali {{ r.returned_at }}</span>{% elif r.due_date < today %}<span class="tag late">Terlambat</span>{% else %}<span class="tag out">Dipinjam</span>{% endif %}</td>
+{% if session.role == 'admin' %}<td>{% if not r.returned_at %}<form method="post" action="{{ url_for('loan_return', loan_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">Kembalikan</button></form>{% endif %}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="7" class="empty">Belum ada peminjaman.</td></tr>{% endfor %}</table></div>{% endblock %}

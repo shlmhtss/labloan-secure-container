@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Alat{% endblock %}
+{% block content %}<div class="head"><h1>Daftar alat</h1>
+<div class="row"><form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Cari kode / nama / kategori" maxlength="50"><button class="btn ghost">Cari</button></form>
+{% if session.role == 'admin' %}<a class="btn" href="{{ url_for('item_new') }}">+ Tambah alat</a>{% endif %}</div></div>
+<div class="panel"><table><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Tersedia</th><th>Lokasi</th>{% if session.role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+{% for r in rows %}<tr><td><code>{{ r.code }}</code></td><td>{{ r.name }}</td><td>{{ r.category }}</td><td>{{ r.available }} dari {{ r.total }} tersedia<progress class="meter" max="{{ r.total or 1 }}" value="{{ r.available }}" aria-hidden="true"></progress></td><td>{{ r.location }}</td>
+{% if session.role == 'admin' %}<td class="row"><a class="btn ghost" href="{{ url_for('item_edit', item_id=r.id) }}">Edit</a>
+<form method="post" action="{{ url_for('item_delete', item_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="6" class="empty">Alat tidak ditemukan.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Catat Peminjaman{% endblock %}
+{% block content %}<h1>Catat Peminjaman</h1>
+<div class="card" ><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Nama peminjam</label><input name="borrower" required maxlength="100">
+<label>Alat</label><select name="item_id" required>{% for i in items %}<option value="{{ i.id }}">{{ i.code }} · {{ i.name }} (sisa {{ i.available }})</option>{% endfor %}</select>
+<label>Jumlah</label><input name="qty" type="number" min="1" value="1" required>
+<label>Jatuh tempo</label><input name="due_date" type="date" min="{{ today }}" required>
+<p class="row"><button>Simpan</button><a class="btn ghost" href="{{ url_for('loans') }}">Batal</a></p></form></div>{% endblock %}

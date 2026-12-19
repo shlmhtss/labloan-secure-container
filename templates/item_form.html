@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Form Alat{% endblock %}
+{% block content %}<h1>{{ 'Tambah' if mode == 'new' else 'Edit' }} Alat</h1>
+<div class="card" ><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Kode</label><input name="code" value="{{ item.code or '' }}" required maxlength="20">
+<label>Nama</label><input name="name" value="{{ item.name or '' }}" required maxlength="100">
+<label>Kategori</label><input name="category" value="{{ item.category or '' }}" required maxlength="50">
+<label>Stok total</label><input name="total" type="number" min="0" max="10000" value="{{ item.total if item.total is not none else '' }}" required>
+<label>Lokasi</label><input name="location" value="{{ item.location or '' }}" maxlength="50">
+<p class="row"><button>Simpan</button><a class="btn ghost" href="{{ url_for('items') }}">Batal</a></p></form></div>{% endblock %}

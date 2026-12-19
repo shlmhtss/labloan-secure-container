@@ -1,0 +1,19 @@
+services:
+  labloan:
+    build: .
+    image: labloan:1.0
+    container_name: labloan
+    ports:
+      - "5000:5000"
+    env_file: .env              # secret dari luar image
+    volumes:
+      - labloan-data:/data
+    read_only: true             # filesystem container read-only
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]             # buang semua Linux capability
+    security_opt:
+      - no-new-privileges:true  # cegah privilege escalation
+    restart: unless-stopped
+volumes:
+  labloan-data:

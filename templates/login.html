@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Masuk{% endblock %}
+{% block body %}
+<div class="split">
+  <section class="pitch"><div class="bar"></div><h1>Alat lab, tercatat rapi.</h1>
+    <p>Lihat stok ESP32, sensor, dan perangkat jaringan, lalu catat siapa meminjam apa dan kapan harus kembali.</p></section>
+  <section class="formside"><div class="box">
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}" role="alert">{{ m }}</div>{% endfor %}{% endwith %}
+    <h2>Masuk ke LabLoan</h2><p class="mute">Gunakan akun yang diberikan petugas lab.</p>
+    <form method="post" autocomplete="off"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="u">Username</label><input id="u" name="username" required maxlength="50" autofocus>
+      <label for="p">Password</label><input id="p" name="password" type="password" required maxlength="128">
+      <button>Masuk</button></form>
+  </div></section>
+</div>
+{% endblock %}

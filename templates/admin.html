@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}<h1>Panel Admin</h1><div class="panel"><h2>Akun terdaftar</h2>
+<table><tr><th>Username</th><th>Role</th><th>Gagal login</th><th>Status</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.failed_count }}</td><td>{% if u.locked_until > now %}<span class="tag late">Terkunci</span>{% else %}<span class="tag done">Aktif</span>{% endif %}</td></tr>{% endfor %}</table>
+<p class="mute">Halaman ini hanya bisa diakses role ADMIN (dicek di server).</p></div>{% endblock %}

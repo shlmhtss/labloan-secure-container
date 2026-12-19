@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set out = stats.total - stats.tersedia %}
+<div class="head"><div><h1>Ringkasan lab</h1><p class="lead">Kondisi stok dan peminjaman hari ini.</p></div></div>
+<section class="panel pad status" aria-label="Status stok">
+  <p>{{ out }} dari {{ stats.total }} unit sedang dipinjam.</p>
+  <progress class="big" max="{{ stats.total or 1 }}" value="{{ out }}" aria-label="Unit dipinjam"></progress>
+  <span class="mute">{{ stats.tersedia }} unit siap dipinjam</span>
+  <dl class="facts">
+    <div><dt>Jenis alat</dt><dd>{{ stats.jenis }}</dd></div>
+    <div><dt>Peminjaman aktif</dt><dd>{{ stats.aktif }}</dd></div>
+    <div><dt>Terlambat dikembalikan</dt><dd class="{{ 'warn' if stats.telat }}">{{ stats.telat }}</dd></div>
+  </dl>
+</section>
+<div class="head"><h2>Peminjaman terbaru</h2><a href="{{ url_for('loans') }}">Lihat semua peminjaman</a></div>
+<div class="panel"><table><thead><tr><th>Peminjam</th><th>Alat</th><th>Jumlah</th><th>Jatuh tempo</th><th>Status</th></tr></thead><tbody>
+{% for r in recent %}<tr><td>{{ r.borrower }}</td><td>{{ r.item_name }}</td><td>{{ r.qty }}</td><td>{{ r.due_date }}</td>
+<td>{% if r.returned_at %}<span class="tag done">Dikembalikan</span>{% else %}<span class="tag out">Dipinjam</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">Belum ada peminjaman. {% if session.role == 'admin' %}Catat peminjaman pertama dari menu Peminjaman.{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
